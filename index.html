@@ -17,8 +17,9 @@
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at top, #593078, #241331 60%, #100919);
-  color: #fff;
+  background:
+    radial-gradient(circle at top, #593078, #241331 60%, #100919);
+  color: white;
   font-family: 'Quicksand', sans-serif;
   display: flex;
   justify-content: center;
@@ -60,10 +61,12 @@ body {
   text-align: center;
   position: relative;
   z-index: 2;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 h1 {
   font-family: 'Playfair Display', serif;
@@ -107,8 +110,6 @@ button:hover {
   font-size: 12px;
 }
 
-/* KUROMI INSPIRED DECORATIONS */
-
 .kuromi {
   position: relative;
   display: inline-block;
@@ -129,61 +130,121 @@ button:hover {
   margin-top: 15px;
 }
 
-/* ENVELOPE */
+/* ==================================
+   FIXED ENVELOPE DESIGN
+================================== */
 
 .envelope {
   position: relative;
-  width: 180px;
-  height: 125px;
-  background: #8c51a8;
-  margin: 35px auto 25px;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px #0005;
+  width: 200px;
+  height: 135px;
+  margin: 55px auto 65px;
   cursor: pointer;
+  perspective: 800px;
+  isolation: isolate;
 }
 
-.envelope:before {
-  content: "";
+.envelope-back {
   position: absolute;
-  top: 0;
-  left: 0;
-  border-left: 90px solid transparent;
-  border-right: 90px solid transparent;
-  border-top: 70px solid #c18bdb;
-  z-index: 3;
-  transform-origin: top;
-  transition: .8s;
+  inset: 0;
+  background: #914eae;
+  border-radius: 7px;
+  z-index: 0;
+  box-shadow: 0 10px 30px #0005;
 }
 
-.envelope:after {
-  content: "💜";
-  position: absolute;
-  top: 48px;
-  left: 73px;
-  font-size: 32px;
-  z-index: 4;
-}
-
-.envelope.open:before {
-  transform: rotateX(180deg);
-}
+/* Letter stays inside before opening */
 
 .letter {
   position: absolute;
-  background: #f0dafa;
-  color: #582e70;
-  width: 150px;
-  height: 100px;
+  width: 170px;
+  height: 112px;
   left: 15px;
-  top: 10px;
-  border-radius: 5px;
-  padding: 12px;
+  top: 8px;
+  border-radius: 6px;
+  background: #f4ddfa;
+  color: #633779;
+  z-index: 1;
+  padding: 18px 10px;
   font-size: 12px;
-  transition: .8s;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(0);
+  transition:
+    transform 1s ease,
+    opacity .5s ease;
+}
+
+/* Envelope front */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #aa61c7;
+  clip-path: polygon(
+    0 0,
+    50% 52%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  border-radius: 6px;
+  z-index: 2;
+}
+
+/* Opening triangular flap */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #ce91e6;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 58%
+  );
+  transform-origin: top center;
+  transition: transform .9s ease;
+  z-index: 4;
+}
+
+/* Heart seal */
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  z-index: 5;
+  filter: drop-shadow(0 0 8px #e3a4ff);
+  transition: opacity .3s ease;
+}
+
+/* OPENING ANIMATION */
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
 }
 
 .envelope.open .letter {
-  transform: translateY(-85px);
+  transform: translateY(-115px);
+  opacity: 1;
+  z-index: 6;
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope.open {
+  cursor: default;
 }
 
 /* QUIZ */
@@ -231,7 +292,10 @@ input:focus {
 }
 
 @keyframes pulse {
-  to { transform: scale(1.15); text-shadow: 0 0 30px #d99aff; }
+  to {
+    transform: scale(1.15);
+    text-shadow: 0 0 30px #d99aff;
+  }
 }
 
 /* FLOWER GARDEN */
@@ -258,10 +322,6 @@ input:focus {
 .flower.bloom {
   animation: bloom 1.5s cubic-bezier(.2,.8,.3,1.2) forwards;
 }
-
-.flower:nth-child(2) { animation-delay: 1s; }
-.flower:nth-child(3) { animation-delay: 2s; }
-.flower:nth-child(4) { animation-delay: 3s; }
 
 @keyframes bloom {
   0% {
@@ -316,6 +376,22 @@ input:focus {
   animation: pulse 1.5s infinite alternate;
 }
 
+@media(max-width: 380px) {
+  .card {
+    padding: 25px 16px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .envelope {
+    transform: scale(.9);
+    margin-top: 40px;
+    margin-bottom: 55px;
+  }
+}
+
 </style>
 </head>
 
@@ -344,10 +420,20 @@ for you, my love. 💜
 
 <div class="envelope" id="envelope"
 onclick="openEnvelope()">
+
+  <div class="envelope-back"></div>
+
   <div class="letter">
-    To my favorite person ♡<br><br>
-    Open me, honey! 😚
+    <span>To my favorite person ♡</span>
+    <span>Open me, honey! 😚</span>
   </div>
+
+  <div class="envelope-front"></div>
+
+  <div class="envelope-flap"></div>
+
+  <div class="envelope-seal">💜</div>
+
 </div>
 
 <p>Tap the envelope to open your surprise.</p>
@@ -455,7 +541,7 @@ who makes my world bloom. 💜
 
 <div class="flower-garden">
 
-<!-- ROSE 1 -->
+<!-- PURPLE ROSE 1 -->
 
 <svg class="flower" viewBox="0 0 160 220">
 <path d="M80 90 Q95 150 78 215"
@@ -475,7 +561,7 @@ fill="#5caa70"/>
 fill="#e8b5ff"/>
 </svg>
 
-<!-- LILY 1 -->
+<!-- PURPLE LILY 1 -->
 
 <svg class="flower" viewBox="0 0 160 220">
 <path d="M80 95 Q65 155 82 215"
@@ -498,7 +584,7 @@ fill="#5caa70"/>
 </g>
 </svg>
 
-<!-- ROSE 2 -->
+<!-- PURPLE ROSE 2 -->
 
 <svg class="flower" viewBox="0 0 160 220">
 <path d="M80 90 Q90 155 78 215"
@@ -515,7 +601,7 @@ fill="#5caa70"/>
 fill="#d6a1f5"/>
 </svg>
 
-<!-- LILY 2 -->
+<!-- PURPLE LILY 2 -->
 
 <svg class="flower" viewBox="0 0 160 220">
 <path d="M80 95 Q95 150 80 215"
@@ -557,8 +643,7 @@ continue to grow, bloom, and become
 more beautiful with every passing day.
 
 I will always choose you, honey.
-Here's to more monthsaries,
-more memories, and more years together.
+More memories, and more years together to come.
 
 I LOVE YOU SO MUCHHH! 💜
 </p>
@@ -579,27 +664,37 @@ Forever yours. Always and in all ways. ♡
 
 <script>
 
-// SCREEN CONTROL
+/* SCREEN CONTROL */
 
 function showScreen(id) {
   document.querySelectorAll(".card section").forEach(s => {
     s.classList.add("hidden");
   });
+
   document.getElementById(id).classList.remove("hidden");
 }
 
-// ENVELOPE
+/* ENVELOPE OPENING */
+
+let envelopeOpened = false;
 
 function openEnvelope() {
+
+  if (envelopeOpened) return;
+
+  envelopeOpened = true;
+
   const env = document.getElementById("envelope");
+
   env.classList.add("open");
 
   setTimeout(() => {
     showScreen("welcome");
-  }, 1300);
+  }, 2300);
+
 }
 
-// SECRET QUESTIONS
+/* SECRET QUESTIONS */
 
 const questions = [
   {
@@ -619,12 +714,17 @@ const questions = [
 let current = 0;
 
 function startQuiz() {
+
   current = 0;
+
   showScreen("quiz");
+
   loadQuestion();
+
 }
 
 function loadQuestion() {
+
   document.getElementById("progress").textContent =
     `QUESTION ${current + 1} OF 3`;
 
@@ -632,96 +732,132 @@ function loadQuestion() {
     questions[current].text;
 
   document.getElementById("answer").value = "";
+
   document.getElementById("feedback").textContent = "";
 
   document.getElementById("answer").focus();
+
 }
 
 function checkAnswer() {
+
   const input = document.getElementById("answer");
+
   const feedback = document.getElementById("feedback");
 
   const value = input.value.trim();
 
   if (!/^\d{1,2}$/.test(value)) {
+
     feedback.textContent = "Enter a number, honey! 💜";
+
     return;
+
   }
 
   const normalized = value.padStart(2, "0");
 
   if (normalized === questions[current].answer) {
+
     current++;
 
     if (current < questions.length) {
+
       loadQuestion();
+
     } else {
+
       startCountdown();
+
     }
+
   } else {
+
     feedback.textContent =
       "Oopsie! Wrong answer, honey. Try again! 🥺";
 
     input.value = "";
+
     input.focus();
+
   }
+
 }
 
 document.getElementById("answer")
 .addEventListener("keydown", e => {
+
   if (e.key === "Enter") checkAnswer();
+
 });
 
-// COUNTDOWN
+/* COUNTDOWN */
 
 function startCountdown() {
+
   showScreen("countdownScreen");
 
   let number = 3;
 
   const display = document.getElementById("countdown");
+
   display.textContent = number;
 
   const timer = setInterval(() => {
+
     number--;
 
     if (number > 0) {
+
       display.textContent = number;
+
     } else {
+
       clearInterval(timer);
+
       display.textContent = "💜";
 
       setTimeout(revealFlowers, 1000);
+
     }
+
   }, 1000);
+
 }
 
-// FLOWER REVEAL
+/* FLOWER REVEAL */
 
 function revealFlowers() {
+
   showScreen("reveal");
 
   const flowers = document.querySelectorAll(".flower");
 
   flowers.forEach((flower, index) => {
+
     setTimeout(() => {
+
       flower.classList.add("bloom");
+
     }, index * 1000);
+
   });
 
-  // Reveal love letter after flowers bloom
-
   setTimeout(() => {
+
     document.getElementById("loveMessage")
       .classList.add("show");
+
   }, 5200);
 
   createParticles();
+
 }
 
-// FLOATING HEARTS AND PETALS
+/* FLOATING HEARTS */
 
 function createParticles() {
+
   const container = document.getElementById("particles");
 
   if (container.children.length > 0) return;
@@ -729,13 +865,16 @@ function createParticles() {
   const symbols = ["💜", "♡", "✧", "🌸", "✨"];
 
   for (let i = 0; i < 35; i++) {
+
     const particle = document.createElement("span");
 
     particle.className = "particle";
+
     particle.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
     particle.style.left = Math.random() * 100 + "%";
+
     particle.style.animationDuration =
       (6 + Math.random() * 8) + "s";
 
@@ -746,14 +885,19 @@ function createParticles() {
       (12 + Math.random() * 15) + "px";
 
     container.appendChild(particle);
+
   }
+
 }
 
-// ORIGINAL ROMANTIC SYNTH MELODY
+/* ORIGINAL ROMANTIC SYNTH MELODY */
 
 let audioContext = null;
+
 let musicTimer = null;
+
 let musicOn = false;
+
 let noteIndex = 0;
 
 const melody = [
@@ -764,71 +908,98 @@ const melody = [
 ];
 
 function playNote(frequency) {
+
   if (!audioContext || audioContext.state !== "running") return;
 
   const oscillator = audioContext.createOscillator();
+
   const gain = audioContext.createGain();
 
   oscillator.type = "sine";
+
   oscillator.frequency.value = frequency;
 
-  gain.gain.setValueAtTime(.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    .035, audioContext.currentTime + .08
+  gain.gain.setValueAtTime(
+    .0001,
+    audioContext.currentTime
   );
 
   gain.gain.exponentialRampToValueAtTime(
-    .0001, audioContext.currentTime + .8
+    .035,
+    audioContext.currentTime + .08
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,
+    audioContext.currentTime + .8
   );
 
   oscillator.connect(gain);
+
   gain.connect(audioContext.destination);
 
   oscillator.start();
+
   oscillator.stop(audioContext.currentTime + .85);
+
 }
 
 function toggleMusic() {
+
   const button = document.getElementById("musicBtn");
 
   if (!audioContext) {
+
     const Audio = window.AudioContext ||
                   window.webkitAudioContext;
 
     if (!Audio) {
+
       button.textContent = "Music unavailable";
+
       return;
+
     }
 
     audioContext = new Audio();
+
   }
 
   if (!musicOn) {
+
     audioContext.resume();
 
     musicOn = true;
+
     button.textContent = "🎵 Music ON";
 
     playNote(melody[noteIndex]);
 
     musicTimer = setInterval(() => {
+
       noteIndex = (noteIndex + 1) % melody.length;
+
       playNote(melody[noteIndex]);
+
     }, 650);
 
   } else {
+
     musicOn = false;
+
     clearInterval(musicTimer);
+
     button.textContent = "🎵 Music OFF";
+
   }
+
 }
 
-// INITIAL DECORATIONS
+/* INITIAL DECORATIONS */
 
 createParticles();
 
 </script>
 
 </body>
-  </html>
-  
+</html>
