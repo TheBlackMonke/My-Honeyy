@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever Garden 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #593078, #241331 60%, #100919);
+  color: #fff;
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear infinite;
+  opacity: .65;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 30px 23px;
+  border: 1px solid #a86acb;
+  border-radius: 28px;
+  background: rgba(31, 16, 47, .94);
+  box-shadow: 0 0 35px #c084fc33;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #edc4ff;
+  font-size: 29px;
+  margin: 15px 0;
+}
+
+p {
+  font-size: 14px;
+  color: #e6cbed;
+  line-height: 1.8;
+}
+
+button {
+  background: linear-gradient(120deg, #8745ad, #cb85e9);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 18px #bc72e955;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #d7a1f5;
+}
+
+.music {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  padding: 10px 14px;
+  margin: 0;
+  font-size: 12px;
+}
+
+/* KUROMI INSPIRED DECORATIONS */
+
+.kuromi {
+  position: relative;
+  display: inline-block;
+  margin: 15px auto;
+  font-size: 54px;
+  filter: drop-shadow(0 0 12px #c78aff);
+}
+
+.bow {
+  font-size: 35px;
+  margin: 10px;
+}
+
+.small {
+  font-size: 12px;
+  color: #c99bdc;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  position: relative;
+  width: 180px;
+  height: 125px;
+  background: #8c51a8;
+  margin: 35px auto 25px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #0005;
+  cursor: pointer;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-top: 70px solid #c18bdb;
+  z-index: 3;
+  transform-origin: top;
+  transition: .8s;
+}
+
+.envelope:after {
+  content: "💜";
+  position: absolute;
+  top: 48px;
+  left: 73px;
+  font-size: 32px;
+  z-index: 4;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  position: absolute;
+  background: #f0dafa;
+  color: #582e70;
+  width: 150px;
+  height: 100px;
+  left: 15px;
+  top: 10px;
+  border-radius: 5px;
+  padding: 12px;
+  font-size: 12px;
+  transition: .8s;
+}
+
+.envelope.open .letter {
+  transform: translateY(-85px);
+}
+
+/* QUIZ */
+
+.progress {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #d5a5ed;
+  margin: 15px;
+}
+
+input {
+  width: 100%;
+  background: #291737;
+  color: white;
+  border: 2px solid #a86acb;
+  padding: 16px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 23px;
+  letter-spacing: 5px;
+  margin-top: 20px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #e6b5ff;
+  box-shadow: 0 0 15px #d7a1f5;
+}
+
+#feedback {
+  min-height: 30px;
+  margin-top: 12px;
+  color: #ffb4d6;
+  font-weight: 700;
+}
+
+/* COUNTDOWN */
+
+#countdown {
+  font-size: 85px;
+  color: #e6b4ff;
+  font-family: 'Playfair Display', serif;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  to { transform: scale(1.15); text-shadow: 0 0 30px #d99aff; }
+}
+
+/* FLOWER GARDEN */
+
+.flower-garden {
+  min-height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 25px 0;
+}
+
+.flower {
+  width: 46%;
+  max-width: 185px;
+  opacity: 0;
+  transform: scale(.1) translateY(35px);
+  transform-origin: bottom;
+  filter: drop-shadow(0 0 10px #d69aff);
+}
+
+.flower.bloom {
+  animation: bloom 1.5s cubic-bezier(.2,.8,.3,1.2) forwards;
+}
+
+.flower:nth-child(2) { animation-delay: 1s; }
+.flower:nth-child(3) { animation-delay: 2s; }
+.flower:nth-child(4) { animation-delay: 3s; }
+
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: scale(.1) translateY(35px);
+  }
+  70% {
+    transform: scale(1.1) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.message {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 2s;
+  padding: 22px 8px;
+  border-top: 1px solid #a66cbd;
+  border-bottom: 1px solid #a66cbd;
+  margin-top: 15px;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.message h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  line-height: 1.5;
+  color: #edc4ff;
+}
+
+.message p {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.footer {
+  font-size: 12px;
+  color: #c49bd8;
+  margin-top: 20px;
+}
+
+.sparkle {
+  color: #e7b6ff;
+  font-size: 24px;
+  animation: pulse 1.5s infinite alternate;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+🎵 Music OFF
+</button>
+
+<div class="card">
+
+<!-- ENVELOPE SCREEN -->
+
+<section id="envelopeScreen">
+
+<div class="kuromi">🎀</div>
+
+<h1>A Little Letter For You</h1>
+
+<p>
+Someone special has prepared something
+for you, my love. 💜
+</p>
+
+<div class="envelope" id="envelope"
+onclick="openEnvelope()">
+  <div class="letter">
+    To my favorite person ♡<br><br>
+    Open me, honey! 😚
+  </div>
+</div>
+
+<p>Tap the envelope to open your surprise.</p>
+
+<button onclick="openEnvelope()">
+Open My Letter 💌
+</button>
+
+</section>
+
+<!-- WELCOME SCREEN -->
+
+<section id="welcome" class="hidden">
+
+<div class="kuromi">🖤🎀</div>
+
+<h1>Welcome to Our Little World</h1>
+
+<p>
+Hiiii, my honeyyy! 💜
+<br>
+I prepared a little anniversary surprise
+just for you.
+</p>
+
+<p style="margin-top:15px">
+But first, let's see if you really know
+your favorite girl! hehe. 🥺
+</p>
+
+<button onclick="startQuiz()">
+Start the Love Calculator 💜
+</button>
+
+<div class="small">MADE WITH LOVE, JUST FOR YOU ♡</div>
+
+</section>
+
+<!-- QUIZ SCREEN -->
+
+<section id="quiz" class="hidden">
+
+<div class="kuromi">🖤💜</div>
+
+<div class="progress" id="progress">
+QUESTION 1 OF 3
+</div>
+
+<h1>Let's Test Your Memory!</h1>
+
+<p id="question"></p>
+
+<input
+id="answer"
+type="text"
+inputmode="numeric"
+maxlength="2"
+placeholder="Your answer..."
+autocomplete="off"
+>
+
+<p id="feedback"></p>
+
+<button onclick="checkAnswer()">
+Submit Answer ♡
+</button>
+
+<p class="small">NO CHEATING, HONEY! 😤💜</p>
+
+</section>
+
+<!-- COUNTDOWN SCREEN -->
+
+<section id="countdownScreen" class="hidden">
+
+<div class="sparkle">✧ ✦ ✧</div>
+
+<h1>Something Beautiful Awaits...</h1>
+
+<p>
+You unlocked my little secret garden!
+<br>
+Get ready, my love. 🥹
+</p>
+
+<div id="countdown">3</div>
+
+<p>Preparing your flowers... 🌹</p>
+
+</section>
+
+<!-- FLOWER REVEAL -->
+
+<section id="reveal" class="hidden">
+
+<div class="sparkle">✧･ﾟ: *✧･ﾟ:*</div>
+
+<h1>For You, My Love!</h1>
+
+<p>
+A garden full of flowers,
+especially for the person
+who makes my world bloom. 💜
+</p>
+
+<div class="flower-garden">
+
+<!-- ROSE 1 -->
+
+<svg class="flower" viewBox="0 0 160 220">
+<path d="M80 90 Q95 150 78 215"
+stroke="#70b87b" stroke-width="5" fill="none"/>
+<path d="M80 165 Q30 130 42 178 Q60 195 80 165"
+fill="#5caa70"/>
+<g fill="#a95acb" stroke="#e6b6ff" stroke-width="2">
+<ellipse cx="80" cy="55" rx="20" ry="36"/>
+<ellipse cx="80" cy="55" rx="20" ry="36" transform="rotate(60 80 55)"/>
+<ellipse cx="80" cy="55" rx="20" ry="36" transform="rotate(120 80 55)"/>
+<ellipse cx="80" cy="55" rx="20" ry="36" transform="rotate(180 80 55)"/>
+<ellipse cx="80" cy="55" rx="20" ry="36" transform="rotate(240 80 55)"/>
+<ellipse cx="80" cy="55" rx="20" ry="36" transform="rotate(300 80 55)"/>
+</g>
+<circle cx="80" cy="55" r="17" fill="#71318f"/>
+<path d="M70 58 Q80 35 90 58 Q80 76 70 58"
+fill="#e8b5ff"/>
+</svg>
+
+<!-- LILY 1 -->
+
+<svg class="flower" viewBox="0 0 160 220">
+<path d="M80 95 Q65 155 82 215"
+stroke="#70b87b" stroke-width="5" fill="none"/>
+<path d="M80 160 Q35 135 42 180 Q60 193 80 160"
+fill="#5caa70"/>
+<g fill="#bd85eb" stroke="#f0cfff" stroke-width="2">
+<ellipse cx="80" cy="55" rx="14" ry="52"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(60 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(120 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(180 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(240 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(300 80 55)"/>
+</g>
+<circle cx="80" cy="55" r="7" fill="#f9e1ff"/>
+<g stroke="#f5d4a0" stroke-width="2">
+<path d="M80 55 L58 27"/>
+<path d="M80 55 L102 27"/>
+<path d="M80 55 L80 20"/>
+</g>
+</svg>
+
+<!-- ROSE 2 -->
+
+<svg class="flower" viewBox="0 0 160 220">
+<path d="M80 90 Q90 155 78 215"
+stroke="#70b87b" stroke-width="5" fill="none"/>
+<path d="M78 165 Q30 135 40 180 Q60 195 78 165"
+fill="#5caa70"/>
+<g fill="#8e4cb8" stroke="#dca9f9" stroke-width="2">
+<circle cx="80" cy="55" r="28"/>
+<ellipse cx="80" cy="55" rx="15" ry="40"/>
+<ellipse cx="80" cy="55" rx="15" ry="40" transform="rotate(60 80 55)"/>
+<ellipse cx="80" cy="55" rx="15" ry="40" transform="rotate(120 80 55)"/>
+</g>
+<path d="M65 58 Q80 30 95 58 Q80 83 65 58"
+fill="#d6a1f5"/>
+</svg>
+
+<!-- LILY 2 -->
+
+<svg class="flower" viewBox="0 0 160 220">
+<path d="M80 95 Q95 150 80 215"
+stroke="#70b87b" stroke-width="5" fill="none"/>
+<path d="M80 165 Q115 130 125 175 Q100 195 80 165"
+fill="#5caa70"/>
+<g fill="#a76acb" stroke="#e9c4ff" stroke-width="2">
+<ellipse cx="80" cy="55" rx="14" ry="52"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(60 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(120 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(180 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(240 80 55)"/>
+<ellipse cx="80" cy="55" rx="14" ry="52" transform="rotate(300 80 55)"/>
+</g>
+<circle cx="80" cy="55" r="7" fill="#f9e1ff"/>
+</svg>
+
+</div>
+
+<div class="message" id="loveMessage">
+
+<div class="sparkle">💜 ✨ 💜</div>
+
+<h2>
+Happy 41th Monthsarry Honeyy
+</h2>
+
+<p style="font-size:20px">
+iloveyousomuchh 😚💜
+</p>
+
+<p>
+My love, thank you for being part
+of my life and for making every
+moment more special.
+
+Just like these flowers, may our love
+continue to grow, bloom, and become
+more beautiful with every passing day.
+
+I will always choose you, honey.
+Here's to more monthsaries,
+more memories, and more years together.
+
+I LOVE YOU SO MUCHHH! 💜
+</p>
+
+<div class="sparkle" style="margin-top:20px">
+🌹 🪻 🌹
+</div>
+
+</div>
+
+<div class="footer">
+Forever yours. Always and in all ways. ♡
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+// SCREEN CONTROL
+
+function showScreen(id) {
+  document.querySelectorAll(".card section").forEach(s => {
+    s.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// ENVELOPE
+
+function openEnvelope() {
+  const env = document.getElementById("envelope");
+  env.classList.add("open");
+
+  setTimeout(() => {
+    showScreen("welcome");
+  }, 1300);
+}
+
+// SECRET QUESTIONS
+
+const questions = [
+  {
+    text: "When did we officially start dating?",
+    answer: "17"
+  },
+  {
+    text: "When is my birthday?",
+    answer: "07"
+  },
+  {
+    text: "When is your birthday?",
+    answer: "03"
+  }
+];
+
+let current = 0;
+
+function startQuiz() {
+  current = 0;
+  showScreen("quiz");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("progress").textContent =
+    `QUESTION ${current + 1} OF 3`;
+
+  document.getElementById("question").textContent =
+    questions[current].text;
+
+  document.getElementById("answer").value = "";
+  document.getElementById("feedback").textContent = "";
+
+  document.getElementById("answer").focus();
+}
+
+function checkAnswer() {
+  const input = document.getElementById("answer");
+  const feedback = document.getElementById("feedback");
+
+  const value = input.value.trim();
+
+  if (!/^\d{1,2}$/.test(value)) {
+    feedback.textContent = "Enter a number, honey! 💜";
+    return;
+  }
+
+  const normalized = value.padStart(2, "0");
+
+  if (normalized === questions[current].answer) {
+    current++;
+
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      startCountdown();
+    }
+  } else {
+    feedback.textContent =
+      "Oopsie! Wrong answer, honey. Try again! 🥺";
+
+    input.value = "";
+    input.focus();
+  }
+}
+
+document.getElementById("answer")
+.addEventListener("keydown", e => {
+  if (e.key === "Enter") checkAnswer();
+});
+
+// COUNTDOWN
+
+function startCountdown() {
+  showScreen("countdownScreen");
+
+  let number = 3;
+
+  const display = document.getElementById("countdown");
+  display.textContent = number;
+
+  const timer = setInterval(() => {
+    number--;
+
+    if (number > 0) {
+      display.textContent = number;
+    } else {
+      clearInterval(timer);
+      display.textContent = "💜";
+
+      setTimeout(revealFlowers, 1000);
+    }
+  }, 1000);
+}
+
+// FLOWER REVEAL
+
+function revealFlowers() {
+  showScreen("reveal");
+
+  const flowers = document.querySelectorAll(".flower");
+
+  flowers.forEach((flower, index) => {
+    setTimeout(() => {
+      flower.classList.add("bloom");
+    }, index * 1000);
+  });
+
+  // Reveal love letter after flowers bloom
+
+  setTimeout(() => {
+    document.getElementById("loveMessage")
+      .classList.add("show");
+  }, 5200);
+
+  createParticles();
+}
+
+// FLOATING HEARTS AND PETALS
+
+function createParticles() {
+  const container = document.getElementById("particles");
+
+  if (container.children.length > 0) return;
+
+  const symbols = ["💜", "♡", "✧", "🌸", "✨"];
+
+  for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+      (6 + Math.random() * 8) + "s";
+
+    particle.style.animationDelay =
+      Math.random() * 8 + "s";
+
+    particle.style.fontSize =
+      (12 + Math.random() * 15) + "px";
+
+    container.appendChild(particle);
+  }
+}
+
+// ORIGINAL ROMANTIC SYNTH MELODY
+
+let audioContext = null;
+let musicTimer = null;
+let musicOn = false;
+let noteIndex = 0;
+
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 392.00,
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66
+];
+
+function playNote(frequency) {
+  if (!audioContext || audioContext.state !== "running") return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    .035, audioContext.currentTime + .08
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001, audioContext.currentTime + .8
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + .85);
+}
+
+function toggleMusic() {
+  const button = document.getElementById("musicBtn");
+
+  if (!audioContext) {
+    const Audio = window.AudioContext ||
+                  window.webkitAudioContext;
+
+    if (!Audio) {
+      button.textContent = "Music unavailable";
+      return;
+    }
+
+    audioContext = new Audio();
+  }
+
+  if (!musicOn) {
+    audioContext.resume();
+
+    musicOn = true;
+    button.textContent = "🎵 Music ON";
+
+    playNote(melody[noteIndex]);
+
+    musicTimer = setInterval(() => {
+      noteIndex = (noteIndex + 1) % melody.length;
+      playNote(melody[noteIndex]);
+    }, 650);
+
+  } else {
+    musicOn = false;
+    clearInterval(musicTimer);
+    button.textContent = "🎵 Music OFF";
+  }
+}
+
+// INITIAL DECORATIONS
+
+createParticles();
+
+</script>
+
+</body>
+  </html>
+  
